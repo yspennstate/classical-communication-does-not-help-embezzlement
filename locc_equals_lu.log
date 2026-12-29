@@ -1,0 +1,15 @@
+n=2 mu=(0.583, 0.417) LU 0.88174728 LOCC search 0.88174728 diff +1.1e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=3 mu=(0.631, 0.283, 0.085) LU 0.89726917 LOCC search 0.89726917 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=4 mu=(0.433, 0.430, 0.088, 0.049) LU 0.84178477 LOCC search 0.84178477 diff +0.0e+00 t increasing True t1-sqrt(mu1) +0e+00
+n=5 mu=(0.800, 0.200) LU 0.97044254 LOCC search 0.97044254 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=6 mu=(0.759, 0.151, 0.090) LU 0.95463914 LOCC search 0.95463914 diff +0.0e+00 t increasing True t1-sqrt(mu1) +1e-16
+n=2 mu=(0.489, 0.287, 0.163, 0.062) LU 0.78987860 LOCC search 0.78987860 diff +0.0e+00 t increasing True t1-sqrt(mu1) +0e+00
+n=3 mu=(0.927, 0.073) LU 0.98715772 LOCC search 0.98715772 diff +3.3e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=4 mu=(0.387, 0.360, 0.253) LU 0.82573558 LOCC search 0.82573558 diff +3.3e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=5 mu=(0.444, 0.276, 0.224, 0.056) LU 0.84568526 LOCC search 0.84568526 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=6 mu=(0.650, 0.350) LU 0.94788488 LOCC search 0.94788488 diff +0.0e+00 t increasing True t1-sqrt(mu1) +0e+00
+n=2 mu=(0.461, 0.355, 0.183) LU 0.79138391 LOCC search 0.79138391 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=3 mu=(0.515, 0.386, 0.073, 0.026) LU 0.85446299 LOCC search 0.85446299 diff -1.1e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=4 mu=(0.930, 0.070) LU 0.98997623 LOCC search 0.98997623 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+n=5 mu=(0.491, 0.423, 0.087) LU 0.89112886 LOCC search 0.89112886 diff +2.2e-16 t increasing True t1-sqrt(mu1) +0e+00
+largest LOCC - LU: 3.3e-16

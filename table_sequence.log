@@ -1,0 +1,6 @@
+n=2^9 (0.5, 0.5) error 0.048166 leading 0.060923 regular bound 0.055556
+n=2^9 (0.8, 0.2) error 0.033293 leading 0.031752 regular bound 0.040107
+n=2^15 (0.5, 0.5) error 0.020748 leading 0.021932 regular bound 0.033333
+n=2^15 (0.8, 0.2) error 0.013940 leading 0.011431 regular bound 0.024064
+n=2^21 (0.5, 0.5) error 0.011188 leading 0.011190 regular bound 0.023810
+n=2^21 (0.8, 0.2) error 0.007279 leading 0.005832 regular bound 0.017189

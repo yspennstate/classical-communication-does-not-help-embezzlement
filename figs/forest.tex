@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small,>=stealth]
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a1) at (0.00,0) {1};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a2) at (1.05,0) {2};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a3) at (2.10,0) {3};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a4) at (3.15,0) {4};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a5) at (4.20,0) {5};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a6) at (5.25,0) {6};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a7) at (6.30,0) {7};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a8) at (7.35,0) {8};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a9) at (8.40,0) {9};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a10) at (9.45,0) {10};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a11) at (10.50,0) {11};
+\node[circle,draw,inner sep=1.5pt,minimum size=5.5mm] (a12) at (11.55,0) {12};
+\draw[->] (a1) to[loop above] (a1);
+\draw[->,dashed] (a2) to[bend left=45] (a1);
+\draw[->] (a3) to[bend right=45] (a2);
+\draw[->] (a4) to[bend right=45] (a3);
+\draw[->,dashed] (a5) to[bend left=45] (a2);
+\draw[->] (a6) to[bend right=45] (a4);
+\draw[->,dashed] (a7) to[bend left=45] (a3);
+\draw[->] (a8) to[bend right=45] (a5);
+\draw[->] (a9) to[bend right=45] (a6);
+\draw[->,dashed] (a10) to[bend left=45] (a4);
+\draw[->] (a11) to[bend right=45] (a7);
+\draw[->] (a12) to[bend right=45] (a8);
+\end{tikzpicture}

@@ -1,0 +1,783 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Classical communication does not help embezzlement},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\R}{\mathbb R}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter
+\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title[Communication does not help embezzlement]{Classical communication does not help embezzlement}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 81P40; Secondary 81P45, 94A17}
+\keywords{Embezzlement of entanglement, LOCC, majorization, universal embezzling family}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every $n$, the best fidelity with a shared state of Schmidt rank at most $n$ is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy $S$ the best overlap $F$ satisfies $1-F=(1+o(1))\,\pi^2S^2/(2\ln^2n)$. One sequence of Schmidt coefficients, cut at $n$, attains this constant for all targets at once. Such a sequence cannot be decreasing: for every decreasing sequence the error is at least $(1-o(1))\,S/(2\ln n)$ for infinitely many $n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+Alice and Bob share a pure state $\xi$\phantomsection\label{def:xi} and want a second entangled state $\varphi_\mu=\sum_j\sqrt{\mu_j}\,\ket{jj}$\phantomsection\label{def:phi}, where $\mu_1\ge\mu_2\ge\cdots$ are probabilities\phantomsection\label{def:mu}. Van Dam and Hayden~\cite{vDH03} showed that local unitaries, without any communication, can turn $\xi\otimes\ket{11}$ into a state as close as we please to $\xi\otimes\varphi_\mu$ if $\xi$ is chosen well. They called this embezzlement. Let
+\begin{equation}\label{eq:F}
+\begin{aligned}
+F(\xi,\mu)&=\max_{U,V}\bigl|\langle\xi\otimes\varphi_\mu,(U\otimes V)\,\xi\otimes\ket{11}\rangle\bigr|,\\
+F_c(\xi,\mu)^2&=\max_\Lambda\,\langle\xi\otimes\varphi_\mu,\Lambda\bigl((\xi\otimes\ket{11})(\xi\otimes\ket{11})^*\bigr)\,\xi\otimes\varphi_\mu\rangle .
+\end{aligned}
+\end{equation}
+Here $U,V$ are unitaries of Alice and Bob, and $\Lambda$ runs over the channels they can carry out by local operations and classical communication (LOCC). Write $F^*(n,\mu)$ and $F_c^*(n,\mu)$\phantomsection\label{def:Fstar} for the maxima over all $\xi$ of Schmidt rank at most $n$\phantomsection\label{def:n}. Clearly $F^*\le F_c^*$.
+
+\subsection*{What was known}
+Van Dam and Hayden asked whether a shared state adapted to the target, together with classical communication, could improve on their family, which needs no communication. LOCC does not increase entanglement, and Fannes' inequality then shows that the trace distance is at least a constant times $S/\ln n$, where $S=-\sum_j\mu_j\ln\mu_j$\phantomsection\label{def:S}. So $1-F_c^*$ is at least of order $1/\ln^2n$. They concluded that the gain is at most a constant factor; George and Chitambar~\cite{GC23} study which transformations of pure states need no communication in this sense. The same argument bounds the winning probability in the game of Leung, Toner and Watrous~\cite{LTW13}. An error of this order is reached for one fixed target by a construction of Harrow and Shor, recorded by Leung and Wang~\cite{LW14}. For one Bell pair that construction already gives $\pi^2/(2\log_2^2n)$, the constant of Theorem~\ref{thm:const} for this target~\cite{Sh26}. With local unitaries,~\cite{Sh26} finds the constant for maximally entangled targets, proves the upper bound of Theorem~\ref{thm:const} for every target of finite rank with states that have a sine window in $\ln i$, one for each $n$, and gives $(1+o(1))S^2/(2\ln^2n)$ from below; it also has one unsorted sequence with error of order $1/\ln^2n$ for every $n$.
+
+Zanoni, Theurer and Gour~\cite{ZTG24} treat embezzlement with LOCC. They characterise the families of shared states that work for every target, and show that among sequences $f(i)^2$ with regular asymptotic behaviour only those close to $1/i$ do. Ng, Man\v{c}inska, C\^{\i}rstoiu, Eisert and Wehner~\cite{NMCEW15} study an analogous question in thermodynamics, with the same order relation between spectra. For a flat target of rank $m$ and $n=m^a$ they find that the smallest trace distance between the spectra of the catalyst before and after is $(m-1)/(1+(m-1)a)$. Zhang, Liu and Chen~\cite{ZLC26} ask how much a given many-body state can lend. Sierant~\cite{Sie26} deduces from the criterion of~\cite{ZTG24} that critical chains, and the copies of any state with unequal Schmidt coefficients, embezzle every target with LOCC, and that random states do not. In these results the error is measured on spectra, or only its convergence to zero matters, or the shared state is prescribed. What communication is worth for the fidelity at a given $n$, and the matching lower bound for a general target, remained open.
+
+\subsection*{Results}
+
+\begin{thm}\label{thm:locc}
+$F_c^*(n,\mu)=F^*(n,\mu)$ for every $n\ge1$ and every target $\mu$, of finite or infinite rank.
+\end{thm}
+
+For a fixed $\xi$ communication does help in general. If the target is one Bell pair and $\xi$ has squared Schmidt coefficients $(0.8,0.1,0.1)$, then $F(\xi,\mu)=0.836$ and $F_c(\xi,\mu)=0.866$. The theorem says that this gain disappears at every $\xi$ that is best for local unitaries (Figure~\ref{fig:segment}). A state that is best with communication can be turned by LOCC into one that is best without it (Proposition~\ref{prop:convert}). Figure~\ref{fig:gain} shows the gain $F_c-F$ for all spectra with $n=3$. For small $n$ the value of $F^*$ can be settled by a finite check (Proposition~\ref{prop:orders}).
+
+\subsection*{The smallest example}
+Let the target be one Bell pair and $n=2$, and let $\xi$ have squared coefficients $p_1=\cos^2\alpha\ge p_2=\sin^2\alpha$\phantomsection\label{def:alpha}. The two largest of the four products $p_i\mu_j$ are both $p_1/2$, so
+\[
+F(\xi,\mu)=\frac{\cos^2\alpha+\cos\alpha\sin\alpha}{\sqrt2}=\frac{1+\cos2\alpha+\sin2\alpha}{2\sqrt2}\le\frac{1+\sqrt2}{2\sqrt2}=0.8536,
+\]
+with equality for $\alpha=\pi/8$. Let $q_1\ge q_2$ be these two products and $t_r=\sqrt{q_r/p_r}$. At the best state $t_1=1/\sqrt2$ and $t_2=1+1/\sqrt2$, which satisfy
+\[
+t_1+\frac1{2t_1}+\frac1{2t_2}=t_2=2F^*(2,\mu).
+\]
+Equations of this form hold for every $n$ and $\mu$, and they are the reason for Theorem~\ref{thm:locc}. For $n=2$ communication does not help at any $\xi$; the first case in which it helps at some $\xi$ is $n=3$.
+
+\subsection*{The size of the error}
+
+\begin{thm}\label{thm:const}
+For every target $\mu$ of finite rank with entropy $S$, as $n\to\infty$,
+\[
+1-F^*(n,\mu)=\bigl(1+o(1)\bigr)\,\frac{\pi^2S^2}{2\ln^2n}.
+\]
+\end{thm}
+
+The upper bound on the error is also in~\cite{Sh26}, with a state for each $n$. Here one sequence, the same for every $n$, reaches it. For $i\ge1$ with binary digits $i=\sum_a i_a2^a$ let $u_i=\sum_a i_a2^{-a-1}$\phantomsection\label{def:ui}, the van der Corput sequence, and
+\begin{equation}\label{eq:f}
+X_i=\ln\frac1{u_i},\qquad f(i)=u_i^{-1/2}\sin\frac{\pi(X_i+2)}{\ln i+4}.
+\end{equation}
+
+\begin{thm}\label{thm:seq}
+Let $\xi_n=C_n^{-1/2}\sum_{i\le n}f(i)\ket{ii}$, where $C_n=\sum_{i\le n}f(i)^2$. For every target $\mu$ of finite rank, as $n\to\infty$,
+\[
+1-F(\xi_n,\mu)=\frac{\pi^2S^2}{2\ln^2n}+O\Bigl(\frac{(\ln\ln n)^3}{\ln^3n}\Bigr).
+\]
+\end{thm}
+
+So the shared state can be prepared once and extended when more accuracy is wanted, with no loss to leading order. The numbers $f(i)^2$ are shown in Figure~\ref{fig:sequence}. Leung and Wang~\cite{LW14} call a family \emph{regular} if $\xi_n=C(n)^{-1/2}\sum_{i\le n}f(i)\ket{ii}$ with one \emph{decreasing} positive function $f$. The state of van Dam and Hayden is the case $f(i)=i^{-1/2}$.
+
+\begin{thm}\label{thm:regular}
+For every regular family $\xi_n$ and every target $\mu$ of finite rank with $S>0$,
+\[
+\limsup_{n\to\infty}\bigl(1-F_c(\xi_n,\mu)\bigr)\ln n\ \ge\ \frac S2 .
+\]
+\end{thm}
+
+For maximally entangled targets and local unitaries this is proved in~\cite{Sh26}, with a regular family for which equality holds. There the $n$ largest products $f(i)^2\mu_j$ are known in advance, because the $\mu_j$ are equal. For unequal $\mu_j$ the cut depends on $f$. Figure~\ref{fig:regular} shows three regular families.
+
+\subsection*{Ideas}
+Let $p$ be the squared Schmidt coefficients of $\xi$\phantomsection\label{def:p}, and $q_1\ge q_2\ge\cdots$ the products\phantomsection\label{def:q} $p_i\mu_j$ in decreasing order. By von Neumann's trace inequality $F(\xi,\mu)=\sum_r\sqrt{p_rq_r}$. By the theorem of Vidal, Jonathan and Nielsen~\cite{VJN00}, which rests on Nielsen's majorization criterion~\cite{Ni99}, $F_c$ is the maximum of $\sum_r\sqrt{\chi_rq_r}$ over the $\chi$ that majorize $p$\phantomsection\label{def:chi}. The best $\xi$ with communication thus solves a concave problem in the pair $(p,\chi)$, once the order of the products is fixed. In its optimality conditions the ratios $t_r=\sqrt{q_r/\chi_r}$\phantomsection\label{def:tr} satisfy
+\begin{equation}\label{eq:key}
+t_i+\sum_{j}\frac{\mu_j}{t_{r(i,j)}}=2F_c^*\qquad(1\le i\le n),
+\end{equation}
+where $r(i,j)$ is the rank of $p_i\mu_j$ and only ranks up to $n$ count. This is the eigenvalue equation of the problem \emph{without} communication, written for ratios of neighbouring coefficients, and a state $v$ can be read off from it (Figure~\ref{fig:forest}). That proves Theorem~\ref{thm:locc}.
+
+For the lower bound in Theorem~\ref{thm:const} the same expression is used as a bound: any increasing weight $t$ gives an upper bound for $F^*$ (Figure~\ref{fig:weight}). It is efficient when the target is a sum of maximally entangled blocks. A general target is not, but many copies of it are, up to an entropy of lower order, and the angle $\arccos F^*$ grows at most linearly in the number of copies. Theorem~\ref{thm:regular} follows from Gibbs' inequality, which controls the unknown cut.
+
+Theorem~\ref{thm:locc} is proved in Section~\ref{sec:locc} and the lower bound of Theorem~\ref{thm:const} in Section~\ref{sec:lower}. Theorem~\ref{thm:seq}, which gives the upper bound, is proved in Section~\ref{sec:seq}, and Theorem~\ref{thm:regular} in Section~\ref{sec:regular}. Section~\ref{sec:num} has numerical values and a consequence for experiments. Table~\ref{tab:map} is a map of the paper, and the notation is listed in the table after the references.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}lp{0.42\textwidth}p{0.42\textwidth}@{}}
+\toprule
+Section & What it proves & What it uses\\
+\midrule
+\ref{sec:locc} & Theorem~\ref{thm:locc}, Propositions~\ref{prop:convert} and~\ref{prop:orders} & the formula for $F_c$ in~\cite{VJN00}\\
+\ref{sec:lower} & lower bound in Theorem~\ref{thm:const} & Theorem~\ref{thm:locc}\\
+\ref{sec:seq} & Theorem~\ref{thm:seq}, upper bound in Theorem~\ref{thm:const} & equidistribution of the $u_i$\\
+\ref{sec:regular} & Theorem~\ref{thm:regular} & the formula for $F_c$ in~\cite{VJN00}\\
+\bottomrule
+\end{tabular}
+\caption{A map of the paper: the statements proved in each section and the results used there. Sections~\ref{sec:num} and~\ref{sec:open} contain numbers and open problems.}
+\label{tab:map}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/segment.tex}
+\caption{One Bell pair and $n=3$. The spectrum of $\xi$ moves on the line through the best one ($s=0$) and $(0.8,0.1,0.1)$ ($s=1$). Solid: $F$. Dashed: $F_c$.}
+\label{fig:segment}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/gain.tex}
+\caption{The gain $F_c(\xi,\mu)-F(\xi,\mu)$ for one Bell pair and all spectra $p_1\ge p_2\ge p_3$ with $n=3$, on a grid of step $1/60$. White: no gain. The largest gain on the grid is $0.033$, at $(0.9,0.05,0.05)$. The circle is the best state, where there is none.}
+\label{fig:gain}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/forest.tex}
+\caption{The ranks $r\le12$ for $\mu=(0.8,0.2)$ and $n=12$ at the best shared state, with $F=0.979704$. An arrow leads from $r$ to the $i$ with $q_r=p_i\mu_j$; solid for $j=1$, dashed for $j=2$. Every arrow points to a smaller rank or is a loop, so $v_1=1$ and $t_rv_r=\sqrt{\mu_j}\,v_i$ determine a state $v$.}
+\label{fig:forest}
+\end{figure}
+
+\section{Communication does not help}\label{sec:locc}
+
+For $\mu$ of infinite rank, normalise its first $N$ entries. The new target is at an angle from the old one that tends to $0$ as $N\to\infty$ and does not depend on $\xi$. So $F^*$ and $F_c^*$ converge, and it is enough to treat targets of finite rank $m$\phantomsection\label{def:m}. If $m=1$ both quantities are $1$. Let $m\ge2$ and $\mu_m>0$.
+
+For $x\in\R^n$ write $\bar x_k=x_1+\dots+x_k$\phantomsection\label{def:bar}. Let $K$ be the set of pairs $(p,\chi)$\phantomsection\label{def:K} of probability vectors in $\R^n$ with
+\[
+p_1\ge p_2\ge\dots\ge p_n\qquad\text{and}\qquad\bar\chi_k\ge\bar p_k\quad(1\le k<n).
+\]
+As before, $q_1\ge q_2\ge\cdots$ are the products $p_i\mu_j$ in decreasing order. Put $G(p,\chi)=\sum_{r\le n}\sqrt{\chi_rq_r}$\phantomsection\label{def:G}. By~\cite{VJN00}, $F_c(\xi,\mu)$ is the maximum of $G(p,\chi)$ over the decreasing $\chi$ with $(p,\chi)\in K$. We need not ask that $\chi$ decreases: putting its entries in decreasing order increases every $\bar\chi_k$, and does not lower $G$ because $q$ is decreasing. So
+\[
+F_c^*:=F_c^*(n,\mu)=\max_KG .
+\]
+Fix a maximiser $(p,\chi)$.
+
+\begin{lem}\label{lem:pos}
+$p_r>0$, $q_r>0$ and $\chi_r>0$ for all $r\le n$.
+\end{lem}
+
+\begin{proof}
+Suppose that exactly $s<n$ entries of $p$ are positive. Then $\bar\chi_s=1$ and $\chi_{s+1}=0$, while $q_{s+1}>0$ because $sm>s$. Let $e$ be the unit vector at $s+1$. For small $\varepsilon>0$ the pair $(1-\varepsilon)(p,\chi)+\varepsilon(e,e)$ is in $K$. Every product changes to at least $1-\varepsilon$ times its old value, so $G$ is now at least $(1-\varepsilon)G(p,\chi)+\sqrt{\varepsilon(1-\varepsilon)q_{s+1}}$, which is larger than $G(p,\chi)$ for small $\varepsilon$. So $p_r>0$ and $q_r>0$. If $\chi_r=0$ for some $r$, replace $\chi$ by $(1-\varepsilon)\chi+\varepsilon p$. Then $G$ becomes at least $\sqrt{1-\varepsilon}\,G(p,\chi)+\sqrt{\varepsilon p_rq_r}$, again larger for small $\varepsilon$.
+\end{proof}
+
+List the pairs $(i,j)$ in decreasing order of $p_i\mu_j$, and among equal products by $i$ and then by $j$. Let $r(i,j)$ be the place of $(i,j)$, and let $(i(r),j(r))$ be the pair at place $r$\phantomsection\label{def:irjr}. Then
+\begin{equation}\label{eq:order}
+r(1,1)=1,\qquad r(i,j)<r(i+1,j),\qquad r(i,j)\ge i .
+\end{equation}
+Put\phantomsection\label{def:Di}
+\[
+t_r=\sqrt{q_r/\chi_r}\quad(r\le n),\qquad D_i=\sum_{j:\,r(i,j)\le n}\frac{\mu_j}{t_{r(i,j)}}\quad(i\le n).
+\]
+
+\begin{lem}\label{lem:kkt}
+The sequence $t$ is increasing, $t_1=\sqrt{\mu_1}$, and $t_i+D_i=2F_c^*$ for every $i\le n$.
+\end{lem}
+
+Here and below, increasing and decreasing are meant in the weak sense.
+
+\begin{proof}
+\emph{Multipliers.} For $(p',\chi')\in K$ let $G_0(p',\chi')=\sum_{r\le n}\sqrt{\chi'_r\,p'_{i(r)}\mu_{j(r)}}$\phantomsection\label{def:G0}, with the pairs $(i(r),j(r))$ of the maximiser. This function is concave. By the rearrangement inequality it is at most $\max_KG$, and it equals $G$ at $(p,\chi)$. So $(p,\chi)$ maximises $G_0$ over the polytope $K$. By Lemma~\ref{lem:pos} $G_0$ is differentiable there, and the constraints $p'_r\ge0$, $\chi'_r\ge0$ are not active. Hence there are multipliers $\gamma_k\ge0$\phantomsection\label{def:gam} for $\bar\chi_k\ge\bar p_k$ and $\eta_i\ge0$ for $p_i\ge p_{i+1}$, where $1\le k,i<n$, each zero if its inequality is strict, and real numbers $\nu,\nu'$\phantomsection\label{def:nu} such that, with $\Gamma_r=\sum_{r\le k<n}\gamma_k$\phantomsection\label{def:Gam} and $\eta_0=\eta_n=0$,
+\begin{equation}\label{eq:kkt}
+\tfrac12t_r+\Gamma_r=\nu,\qquad\tfrac12D_i-\Gamma_i+\eta_i-\eta_{i-1}=\nu' .
+\end{equation}
+As $\Gamma$ is decreasing, $t$ is increasing. So $\chi_r=q_r/t_r^2$ is decreasing, and $D$ is decreasing by~\eqref{eq:order}.
+
+\emph{The $\eta_i$ vanish.} Let $\{a,\dots,b\}$ be a maximal set of indices on which $p$ is constant, with $a<b$ and value $c$. We claim that $\gamma_k=0$ for $a\le k<b$. Otherwise $\bar\chi_k=\bar p_k$ for such a $k$. From $\bar\chi_{k-1}\ge\bar p_{k-1}$ and $\bar\chi_{k+1}\ge\bar p_{k+1}$ we get $\chi_k\le c\le\chi_{k+1}$. As $\chi$ decreases, $\chi_k=\chi_{k+1}=c$, and equality holds at $k-1$ and $k+1$ as well. Repeating this, $\chi=c$ on $\{a,\dots,b\}$. Then $t_r^2=q_r/c$ is decreasing there. It is also increasing, so it is constant, and $\Gamma$ is constant on $\{a,\dots,b\}$, which means $\gamma_k=0$ after all.
+
+So $\Gamma$ is constant on $\{a,\dots,b\}$ and $x_i=\frac12D_i-\Gamma_i-\nu'$ is decreasing there. Since $\eta_{a-1}=\eta_b=0$, \eqref{eq:kkt} gives $x_a+\dots+x_i=-\eta_i\le0$ for $a\le i<b$ and $x_a+\dots+x_b=0$. A decreasing sequence with sum zero has nonnegative partial sums. So all $\eta_i$ are zero.
+
+\emph{The value.} Adding the two equations in~\eqref{eq:kkt}, $t_i+D_i=2(\nu+\nu')$. Multiply the first by $\chi_r$ and the second by $p_i$, and sum. Since $\sum_r\chi_rt_r=\sum_{r\le n}q_r/t_r=\sum_ip_iD_i=F_c^*$,
+\[
+\nu+\nu'=F_c^*+\sum_r\Gamma_r(\chi_r-p_r)=F_c^*+\sum_{k<n}\gamma_k(\bar\chi_k-\bar p_k)=F_c^* .
+\]
+
+\emph{The first weight.} We have $q_1=\mu_1p_1$ and $\chi_1\ge p_1$, so $t_1^2\le\mu_1$. Let $k\le n$ be the smallest index with $\bar\chi_k=\bar p_k$. Then $\gamma_l=0$ for $l<k$, and $t$ is constant on $\{1,\dots,k\}$. The numbers $\mu_1p_1,\dots,\mu_1p_k$ are $k$ of the products, so
+\[
+t_1^2\,\bar p_k=t_1^2\,\bar\chi_k=\sum_{r\le k}q_r\ge\mu_1\bar p_k ,
+\]
+and $t_1^2\ge\mu_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:locc}]
+Define $v\in\R^n$\phantomsection\label{def:v} by $v_1=1$ and, for $2\le r\le n$ with $(i,j)=(i(r),j(r))$,
+\[
+v_r=\frac{\sqrt{\mu_j}}{t_r}\,v_i\ \text{ if }i<r,\qquad v_r=0\ \text{ if }i=r .
+\]
+By~\eqref{eq:order} there is no other case. Then $t_rv_r=\sqrt{\mu_{j(r)}}\,v_{i(r)}$ for all $r\le n$. For $r=1$ this is $t_1=\sqrt{\mu_1}$. Hence\phantomsection\label{def:O}
+\[
+O:=\sum_{r\le n}v_r\sqrt{\mu_{j(r)}}\,v_{i(r)}=\sum_{r\le n}t_rv_r^2 .
+\]
+Collecting the terms with $i(r)=i$ instead, and using $v_{r(i,j)}=\sqrt{\mu_j}\,v_i/t_{r(i,j)}$, we also have $O=\sum_iv_i^2D_i$. (If $r(i,j)=i\ge2$ the term is zero on both sides, since $v_i=0$.) By Lemma~\ref{lem:kkt},
+\[
+2O=\sum_{i\le n}v_i^2(t_i+D_i)=2F_c^*\,\|v\|^2 .
+\]
+Let $\xi=\|v\|^{-1}\sum_iv_i\ket{ii}$, of Schmidt rank at most $n$. Alice and Bob can each apply a unitary that takes $\ket r\ket1$ to $\ket{i(r)}\ket{j(r)}$ for all $r\le n$. The overlap of the result with $\xi\otimes\varphi_\mu$ is $O/\|v\|^2=F_c^*$. So $F^*(n,\mu)\ge F_c^*(n,\mu)$.
+\end{proof}
+
+\begin{rem}\label{rem:flat}
+A state that is best with communication need not be best without it. Let $\mu=(0.4,0.35,0.25)$ and $n=3$. The pairs $(i,j)$ at the first three places are $(1,1)$, $(1,2)$ and $(1,3)$, or $(1,1)$ and $(1,2)$ and $(2,1)$ in one of two orders, or $(1,1)$, $(2,1)$ and $(3,1)$. If the first case holds, the equations of Lemma~\ref{lem:kkt} give $2F_c^*=1+\sqrt{0.4}=1.632$. In the other three they give $1.539$, $1.498$ and $1.265$. So $F_c^*=0.8162$. The first case is realised by the spectrum $(0.8162,0.1072,0.0766)$, for which $F=F_c=F^*$. The spectrum $(0.8162,0.0919,0.0919)$ is majorized by it and has the same three largest products, so it also has $F_c=0.8162$. But there $F=0.8152$.
+\end{rem}
+
+\begin{prop}\label{prop:convert}
+Let $\xi$ have Schmidt rank at most $n$ and $F_c(\xi,\mu)=F_c^*(n,\mu)$. Then LOCC can turn $\xi$ exactly into a state $\xi'$ of Schmidt rank at most $n$ with $F(\xi',\mu)=F^*(n,\mu)$.
+\end{prop}
+
+\begin{proof}
+Let $p$ be the spectrum of $\xi$ and let $(p,\chi)$ be a maximiser of $G$, with $t$ and $\gamma$ as above. For $x\in\R^n$ put $(Ax)_r=\mu_{j(r)}x_{i(r)}/t_r^2$\phantomsection\label{def:A}. Then $Ap=\chi$. Let $\mathcal V$ be the set of $d\in\R^n$\phantomsection\label{def:V} such that $\bar d_k\ge0$ for all $k\le n$, with equality if $k=n$ or $\gamma_k>0$. Then $\chi-p\in\mathcal V$.
+
+We show that $A$ maps $\mathcal V$ into $\mathcal V$. For $d\in\mathcal V$ and $k\le n$ let\phantomsection\label{def:ci}
+\[
+c_i=\sum_{j:\,r(i,j)\le k}\frac{\mu_j}{t_{r(i,j)}^2},\qquad\text{so that}\qquad\overline{(Ad)}_k=\sum_{i\le n}c_id_i=\sum_{i<n}(c_i-c_{i+1})\,\bar d_i .
+\]
+By~\eqref{eq:order}, and because $t$ increases, $c$ is decreasing. So the sum is nonnegative. Now let $k=n$ or $\gamma_k>0$, and let $i<n$ with $\bar d_i>0$. Then $\gamma_i=0$ and $t_i=t_{i+1}$, so $D_i=D_{i+1}$ by Lemma~\ref{lem:kkt}. The terms of $D_{i+1}$ are at most those of $D_i$ with the same $j$, hence equal to them. So for each $j$ the places $r(i,j)$ and $r(i+1,j)$ are both larger than $n$, or both at most $n$ with the same value of $t$. In the second case, if $\gamma_k>0$, then $t_k<t_{k+1}$, and the two places are both at most $k$ or both larger than $k$. In every case $c_i=c_{i+1}$. So $\overline{(Ad)}_k=0$.
+
+It follows that $A^{m+1}p-A^mp\in\mathcal V$ for all $m\ge0$. The vectors $A^mp$ are nonnegative with sum one, and their partial sums increase with $m$. So $A^mp$ converges to a probability vector $x$ with $Ax=x$ and $\bar x_k\ge\bar p_k$ for all $k$. In particular $x$ majorizes $p$, and by Nielsen's theorem~\cite{Ni99} LOCC can turn $\xi$ into $\xi'=\sum_i\sqrt{x_i}\,\ket{ii}$. The numbers $v_i=\sqrt{x_i}$ satisfy $t_rv_r=\sqrt{\mu_{j(r)}}\,v_{i(r)}$ for all $r\le n$. The proof of Theorem~\ref{thm:locc} uses only this property of $v$, and gives $F(\xi',\mu)\ge F_c^*$.
+\end{proof}
+
+So a state that is best with communication may hold more entanglement than $\xi'$, but it gains nothing from it. Figure~\ref{fig:steps} shows the vectors $A^mp$ in an example.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/steps.tex}
+\caption{The proof of Proposition~\ref{prop:convert} for $\mu=(0.7,0.3)$, $n=40$ and a state that is best with communication but not without. Shown are the partial sums of $A^mp-p$ for $m=1,2,3$, the smallest $m$ in front, divided by their largest value. They grow with $m$, and are zero where $\gamma_k>0$. For larger $m$ the change is too small to be seen.}
+\label{fig:steps}
+\end{figure}
+
+\begin{rem}\label{rem:two}
+There can be two different best states for local unitaries. Let $n=3$ and $\mu=(\frac12,\sqrt2-1,\frac32-\sqrt2)$. If the first three pairs are $(1,1)$, $(1,2)$, $(1,3)$, or if they are $(1,1)$, $(1,2)$, $(2,1)$, then the equations of Lemma~\ref{lem:kkt} give $2F^*=1+1/\sqrt2=1.707$. The other two orders give $1.663$ and $1.414$. The spectra $(0.8536,0.1213,0.0251)$ and $(0.8047,0.1667,0.0286)$ realise the first two orders, so both are best. Figure~\ref{fig:two} shows how the two orders change places at this target.
+\end{rem}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/two.tex}
+\caption{The case $n=3$, $\mu=(\frac12,\frac12-\mu_3,\mu_3)$. The horizontal line and the curve are the values from Lemma~\ref{lem:kkt} for the orders $(1,1),(1,2),(1,3)$ and $(1,1),(1,2),(2,1)$; the larger one is drawn solid. They cross at $\mu_3=\frac32-\sqrt2$ (square), the case of Remark~\ref{rem:two}. Circles: the largest value of $F$ on a grid of spectra.}
+\label{fig:two}
+\end{figure}
+
+The best value is a maximum over finitely many matrices. List the pairs $(i,j)$ with $i\ge1$ and $j\le m$ in the order of the products $p_i\mu_j$, as before. Each $(i,j)$ comes after $(i-1,j)$ and $(i,j-1)$. So the first $r$ pairs always form a Young diagram, and the list of the first $n$ pairs is a standard Young tableau with $n$ cells and at most $m$ columns. For any such tableau $\sigma$\phantomsection\label{def:sigma}, with $(i(r),j(r))$ the cell that contains $r$, let $Q_\sigma$ be the symmetric matrix\phantomsection\label{def:Qs} of the quadratic form
+\[
+v\mapsto\sum_{r\le n}\sqrt{\mu_{j(r)}}\,v_rv_{i(r)}\qquad(v\in\R^n).
+\]
+
+\begin{prop}\label{prop:orders}
+$F^*(n,\mu)$ is the maximum of the largest eigenvalue of $Q_\sigma$ over the standard Young tableaux $\sigma$ with $n$ cells and at most $m$ columns.
+\end{prop}
+
+\begin{proof}
+The entries of $Q_\sigma$ are nonnegative, so its largest eigenvalue is the value of the form at some unit vector $v\ge0$. The form pairs the $n$ numbers $v_r$ with $n$ different numbers $\sqrt{\mu_j}\,v_i$. By the rearrangement inequality it is at most $F(\xi,\mu)$ for $\xi=\sum_iv_i\ket{ii}$, and so at most $F^*(n,\mu)$. If $\xi$ is best and $\sigma$ comes from the order of its products, the form at $v_i=\sqrt{p_i}$ is $F^*(n,\mu)$.
+\end{proof}
+
+For $m=2$ the number of tableaux is $\binom n{\lfloor n/2\rfloor}$. The graph of $Q_\sigma$, with an edge between $r$ and $i(r)$, is a forest with loops, so for a given number $F$ one elimination from $r=n$ down to $1$ decides whether the largest eigenvalue is below $F$.
+
+\section{The lower bound on the error}\label{sec:lower}
+
+By Theorem~\ref{thm:locc} it is enough to treat local unitaries. The next lemma is~\eqref{eq:key} read as an inequality.
+
+\begin{lem}\label{lem:dual}
+Suppose that $\mu$ consists of blocks $\tau$, where block $\tau$ has $M_\tau$ entries equal to $w_\tau/M_\tau$ and $\sum_\tau w_\tau=1$. Let $0<t_1\le t_2\le\dots\le t_n$ and
+\[
+B_i=t_i+\sum_\tau\frac{w_\tau}{M_\tau}\sum_{\substack{(i-1)M_\tau<r\le iM_\tau\\ r\le n}}\frac1{t_r}.
+\]
+Then $F^*(n,\mu)\le\frac12\max_{i\le n}B_i$.
+\end{lem}
+
+\begin{proof}
+We have $\sqrt{p_rq_r}\le\frac12(p_rt_r+q_r/t_r)$. The $q_r$ are the numbers $p_iw_\tau/M_\tau$, each taken $M_\tau$ times. For a fixed $\tau$ these occupy distinct ranks. As $1/t_r$ decreases (put $1/t_r=0$ for $r>n$), their contribution to $\sum_rq_r/t_r$ is largest when they stand in decreasing order on the ranks $1,2,\dots$, that is, when the copies of $p_iw_\tau/M_\tau$ stand on the ranks $(i-1)M_\tau<r\le iM_\tau$. Adding up, $F(\xi,\mu)\le\frac12\sum_ip_iB_i$.
+\end{proof}
+
+\begin{lem}\label{lem:copies}
+Let $\theta_n(\mu)=\arccos F^*(n,\mu)$. Then $\theta_n(\mu^{\otimes k})\le k\,\theta_n(\mu)$.
+\end{lem}
+
+\begin{proof}
+Angles between unit vectors obey the triangle inequality and are preserved by unitaries. Let $\theta=\theta_n(\mu)$, and let $U$ be a local unitary for which $U(\xi\otimes\ket{11})$ is at angle $\theta$ from $\xi\otimes\varphi_\mu$. Apply $U$ to the shared state and a first small register, and then to the shared state and a second one. After the first step the state is at angle $\theta$ from $\xi\otimes\varphi_\mu\otimes\ket{11}$, and the second step takes the latter to angle $\theta$ from $\xi\otimes\varphi_\mu\otimes\varphi_\mu$. So two steps give angle at most $2\theta$, and $k$ steps give at most $k\theta$.
+\end{proof}
+
+The entries of $\mu^{\otimes k}$\phantomsection\label{def:muk} are constant on type classes. If $\mu$ has rank $m$ there are at most $(k+1)^{m-1}$ of them. So $\mu^{\otimes k}$ has the form in Lemma~\ref{lem:dual}. Its entropy is $kS$, and by the chain rule
+\begin{equation}\label{eq:hk}
+h_k:=\sum_\tau w_\tau\ln M_\tau=kS+\sum_\tau w_\tau\ln w_\tau\ge kS-(m-1)\ln(k+1).
+\end{equation}
+
+\begin{lem}\label{lem:weight}
+Let $\mu$ be as in Lemma~\ref{lem:dual}, not all $M_\tau=1$, and $h=\sum_\tau w_\tau\ln M_\tau$. With $L=\ln n$ and $a=\pi/(L+2(\ln L)^3)$ we have $F^*(n,\mu)\le1-\frac12a^2h^2$ for all large $n$.
+\end{lem}
+
+\begin{proof}
+Put $c_0=(\ln L)^3$, $M=\max M_\tau$, $z=x+c_0$ and $d=\min(z,\pi/a-z)$\phantomsection\label{def:c0}. For $0\le x\le L+\ln M$ and $n$ large, $d\ge c_0/2$. Let $g=g_0+\rho$ with\phantomsection\label{def:g}
+\[
+g_0(x)=ha\cot az,\qquad \rho(x)=-\frac{a^2\zeta(z)}{\sin^2az},\qquad \zeta(z)=\frac bh\ln\frac z{\pi/a-z},
+\]
+and a constant $b$ to be chosen. As $\sin az\ge\frac2\pi ad$ and $|\zeta|=O_b(\ln L)$,
+\begin{gather*}
+g_0=O(d^{-1}),\qquad g_0'=O(d^{-2}),\qquad g_0''=O(d^{-3}),\\
+\rho=O_b(d^{-2}\ln L),\qquad\rho'=O_b(d^{-3}\ln L),\qquad\rho''=O_b(d^{-4}\ln L).
+\end{gather*}
+Since $\ln^2L/d\to0$, for $n$ large $g$ obeys the same three bounds as $g_0$, with constants that do not depend on $b$, and $\rho^2=o(d^{-3})$. Also $g'<0$, because $g_0'=-ha^2/\sin^2az\le-h/d^2$ and $\rho'=o(d^{-2})$.
+
+\emph{A differential inequality.} We have $hg_0'+g_0^2=-a^2h^2$ and $h\rho'+2g_0\rho=-ha^2\zeta'/\sin^2az$. Here $\zeta'\ge b/(hd)$ and $\sin^2az\le a^2d^2$, so
+\begin{equation}\label{eq:ric}
+hg'+g^2\le-a^2h^2-\frac b{d^3}+o(d^{-3}).
+\end{equation}
+
+\emph{A functional inequality.} Let $W(s)=1-g(\ln s)$\phantomsection\label{def:W} for $1\le s\le nM$. It increases and tends to $1$ uniformly as $n\to\infty$. For $x=\ln s\in[0,L]$ expand $1/W=1+g+g^2+O(|g|^3)$ and shift by $\ln M_\tau$, which changes $d$ by a bounded factor:
+\[
+W(s)+\sum_\tau\frac{w_\tau}{W(M_\tau s)}\le2+hg'(x)+g(x)^2+\frac{b_0}{d^3},
+\]
+where $b_0$ depends only on $\mu$\phantomsection\label{def:b0}. Take $b=b_0+1$. By~\eqref{eq:ric} the right side is at most $2-a^2h^2$ for $n$ large.
+
+\emph{The weight.} Let $\omega=\sum_\tau w_\tau/M_\tau<1$\phantomsection\label{def:om}, $t_1=\sqrt\omega$, and $1/t_r=\int_{r-1}^rds/W(s)$ for $2\le r\le n$. This is an increasing sequence for $n$ large, as $t_2\to1$. Let $i\ge2$. By the inequality of the harmonic and arithmetic means $t_i\le\int_{i-1}^iW$, and
+\[
+\frac1{M_\tau}\sum_{(i-1)M_\tau<r\le iM_\tau}\frac1{t_r}=\frac1{M_\tau}\int_{(i-1)M_\tau}^{iM_\tau}\frac{ds}{W(s)}=\int_{i-1}^i\frac{ds}{W(M_\tau s)}.
+\]
+(For ranks $r>n$, which do not occur in $B_i$, the same formula defines a positive number.) Hence $B_i\le\int_{i-1}^i\bigl(W(s)+\sum_\tau w_\tau/W(M_\tau s)\bigr)ds\le2-a^2h^2$. For $i=1$, since $t_r\ge t_2$ for $r\ge2$,
+\[
+B_1\le\sqrt\omega+\frac\omega{\sqrt\omega}+\frac{1-\omega}{t_2}\to2-(1-\sqrt\omega)^2<2 .
+\]
+So $B_1\le2-a^2h^2$ for $n$ large, and Lemma~\ref{lem:dual} gives the claim.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/weight.tex}
+\caption{The ratios $t_r=\sqrt{q_r/p_r}$ at the best state found for $\mu=(0.8,0.2)$ and $n=64$, with $F=0.988023$. They start at $\sqrt{0.8}$ and increase, as Lemma~\ref{lem:kkt} requires.}
+\label{fig:weight}
+\end{figure}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:const}]
+If $S=0$ the error is zero. Let $S>0$ and fix $k\ge2$. Two different letters can be ordered in two ways, so some type class has more than one element. Lemma~\ref{lem:weight} for $\mu^{\otimes k}$, with $1-\cos\theta\le\theta^2/2$, gives $\theta_n(\mu^{\otimes k})\ge ah_k$. By Lemma~\ref{lem:copies} and~\eqref{eq:hk},
+\[
+\liminf_{n\to\infty}\theta_n(\mu)\ln n\ge\pi\,\frac{h_k}k\ge\pi\Bigl(S-\frac{(m-1)\ln(k+1)}k\Bigr).
+\]
+Let $k\to\infty$. So $\liminf\,(1-F^*(n,\mu))\ln^2n\ge\pi^2S^2/2$.
+\end{proof}
+
+\begin{rem}\label{rem:infinite}
+The lower bound holds for targets of infinite rank with $S<\infty$. For fixed $n$ cut the target after $N$ letters. The angle to the full target tends to $0$ as $N\to\infty$, so Lemma~\ref{lem:dual} holds for countably many blocks. A type class of $k$ letters has at most $k!$ elements, so $M$ in Lemma~\ref{lem:weight} is finite. It remains to see that the entropy of the type, $-\sum_\tau w_\tau\ln w_\tau$, is $o(k)$. The type is determined by the numbers of occurrences of the letters $j<N$ and by the word in which all these letters are replaced by one symbol. So its entropy is at most $N\ln(k+1)+k\varepsilon_N$, where $\varepsilon_N$ is the entropy of one letter of the new word\phantomsection\label{def:epsN}, and $\varepsilon_N\to0$ because $S<\infty$. Let $k\to\infty$ and then $N\to\infty$.
+\end{rem}
+
+\section{One sequence for all targets}\label{sec:seq}
+
+We prove Theorem~\ref{thm:seq}. With Section~\ref{sec:lower} it completes the proof of Theorem~\ref{thm:const}. If $2^{k-1}\le i<2^k$, then $u_i\ge2^{-k}$, so $X_i\le\ln i+\ln2$. The angle in~\eqref{eq:f} lies in $(0,\pi)$, and $f(i)>0$.
+
+\begin{figure}[tbp]
+\centering
+\makebox[\linewidth][c]{\input{figs/sequence.tex}}
+\caption{The numbers $f(i)^2$ of~\eqref{eq:f} for $i\le64$, on a logarithmic scale. They are far from decreasing: large values recur between any two powers of $2$.}
+\label{fig:sequence}
+\end{figure}
+
+\subsection*{Counting}
+Write $\ell=\ln n+4$\phantomsection\label{def:ell}, $\Phi(y,L)=2\ln\sin(\pi y/L)$\phantomsection\label{def:Phi} and $s_i=\ln(n/i)$\phantomsection\label{def:si}. Then
+\[
+\ln f(i)^2=X_i+\Phi(X_i+2,\ell-s_i).
+\]
+From $|\cot z|\le1/\min(z,\pi-z)$ and $\sin z\ge\frac2\pi\min(z,\pi-z)$ on $(0,\pi)$ one gets, with $y_*=\min(y,L-y)$\phantomsection\label{def:ystar},
+\begin{equation}\label{eq:der}
+\begin{gathered}
+|\Phi_y|\le\frac2{y_*},\qquad|\Phi_L|\le\frac2{L-y},\\
+\Phi_{yy}=O(y_*^{-2}),\qquad|\Phi_{yL}|+|\Phi_{LL}|=O((L-y)^{-2}).
+\end{gathered}
+\end{equation}
+For $\Phi_{yL}=-\frac{2\pi}{L^2}\bigl(\cot z-\frac z{\sin^2z}\bigr)$ with $z=\pi y/L$, note that $\cot z-z/\sin^2z$ is bounded near $z=0$. For real $\lambda$ let $x_0=x_0(\lambda)$\phantomsection\label{def:x0} be the solution of $x+\Phi(x+2,\ell)=\lambda$ on the branch where the left side increases. Put $D=\ln n-x_0$, $d=\min(x_0,D)$\phantomsection\label{def:D} and\phantomsection\label{def:kap}
+\[
+\kappa=\frac{\Phi_L}{1+\Phi_y}\Big|_{(x_0+2,\ \ell)}=O(1/D).
+\]
+
+\begin{lem}\label{lem:count}
+Let $x_0\ge20\ln\ell$ and $D\ge20\ln\ell$. Then
+\[
+\mathcal N(\lambda):=\#\{i\le n:f(i)^2\ge e^\lambda\}=n\,e^{-x_0-\kappa}\bigl(1+O(d^{-2})\bigr).
+\]
+\end{lem}
+
+\begin{proof}
+\emph{Small $i$.} Let $s_i>D/4$. As $f(i)^2\le1/u_i$, such an $i$ counts only if $u_i\le e^{-\lambda}$. The numbers $u_i$, $1\le i<2^k$, are the multiples $j2^{-k}$, $1\le j<2^k$, so at most $2Iv$ of the first $I$ of them are at most $v$. Since $\sin(\pi(x_0+2)/\ell)\ge1/\ell$, we have $e^{-\lambda}\le\ell^2e^{-x_0}$, and the number is at most $2\ell^2ne^{-D/4-x_0}\le2\ell^{-3}ne^{-x_0}$.
+
+\emph{The threshold.} Let $s\le D/4$ and let $x_s$ solve $x+\Phi(x+2,\ell-s)=\lambda$\phantomsection\label{def:xs}, starting from $x_0$ at $s=0$. By~\eqref{eq:der}, as long as $x_s=x_0+O(1)$ we have $L-y\ge D/2$ at $y=x_s+2$, $L=\ell-s$, hence
+\begin{equation}\label{eq:xs}
+\frac{dx_s}{ds}=\frac{\Phi_L}{1+\Phi_y}=O(1/D),\qquad\frac{d^2x_s}{ds^2}=O(D^{-2}),
+\end{equation}
+which in turn gives $|x_s-x_0|=O(1)$ on the whole range. The function $X\mapsto X+\Phi(X+2,\ell-s)$ is concave. At the largest admissible value $X=\ln i+\ln2$ it is at least $\ln n-s-2\ln\ell\ge x_0+\frac34D-2\ln\ell\ge x_0\ge\lambda$. So for $s_i\le D/4$ we have $f(i)^2\ge e^\lambda$ exactly when $u_i\le e^{-x_{s_i}}$.
+
+\emph{Equidistribution.} The interval $\{i\le n:s_i\le D/4\}$ is a union of $O(\ell^3)$ disjoint blocks $\{a2^k,\dots,(a+1)2^k-1\}$ of length at most $i/\ell^2$. Indeed, between two consecutive powers of $2$ there are $O(\ell^2)$ blocks of the largest allowed length, and the two pieces left at the ends of the interval are unions of $O(\ell)$ shorter blocks. In a block the $u_i$ are $\delta+j2^{-k}$, $0\le j<2^k$, with $0\le\delta<2^{-k}$, so the number of $u_i\le v$ is $2^kv+O(1)$. Inside a block $s_i$ changes by $O(\ell^{-2})$, and $e^{-x_s}$ by a factor $1+O(\ell^{-2})$. Adding up,
+\[
+\mathcal N(\lambda)=\bigl(1+O(\ell^{-2})\bigr)\,n\int_0^{D/4}e^{-s-x_s}\,ds+O(\ell^3)+O(\ell^{-3}ne^{-x_0}),
+\]
+and $ne^{-x_0}=e^D\ge\ell^{20}$ absorbs the second error. By~\eqref{eq:xs}, $x_s=x_0+\kappa s+O(s^2/D^2)$. So the integral is $e^{-x_0}(1-\kappa+O(D^{-2}))$.
+\end{proof}
+
+\subsection*{The two spectra in the bulk}
+Let $e^{\lambda_r}$ be the $r$-th largest\phantomsection\label{def:lamr} of the numbers $f(i)^2$, $i\le n$, and $p_r=e^{\lambda_r}/C_n$. Let $q_r=e^{\hat\lambda_r}/C_n$\phantomsection\label{def:hlam} be the $r$-th largest of the products $p_{r'}\mu_j$. Call $r$ a bulk rank if $21\ln\ell\le\ln r\le\ln n-21\ln\ell$. Put $y_r=\ln r+2$\phantomsection\label{def:yr} and from now on $d=\min(\ln r,\ln(n/r))$.
+
+Let $T(\lambda)=\ln n-x_0(\lambda)$\phantomsection\label{def:T}. Then $-T'=x_0'=1/(1+\Phi_y)$, and by~\eqref{eq:der} $T''$ and $\kappa'$ are $O(d^{-2})$. Lemma~\ref{lem:count} gives
+\begin{equation}\label{eq:a}
+\ln r=T(\lambda_r)-\kappa(\lambda_r)+O(d^{-2}).
+\end{equation}
+With $c_j=\ln(1/\mu_j)$\phantomsection\label{def:cj}, the number of products that are at least $e^\lambda/C_n$ is $\sum_j\mathcal N(\lambda+c_j)$. Here $\kappa(\lambda+c_j)=\kappa(\lambda)+O(d^{-2})$ and $T(\lambda+c_j)=T(\lambda)-c_jx_0'(\lambda)+O(d^{-2})$. As $\sum_je^{-c_j}=1$ and $x_0'-1=O(1/d)$,
+\begin{equation}\label{eq:b}
+\ln r=T(\hat\lambda_r)-\kappa(\hat\lambda_r)-\bigl(x_0'(\hat\lambda_r)-1\bigr)S+O(d^{-2}).
+\end{equation}
+Subtract~\eqref{eq:b} from~\eqref{eq:a}. First $\lambda_r-\hat\lambda_r=O(1/d)$, and then
+\begin{equation}\label{eq:x}
+\begin{aligned}
+\lambda_r-\hat\lambda_r&=\Bigl(1-\frac1{x_0'}\Bigr)S+O(d^{-2})=-\Phi_y\,S+O(d^{-2})\\
+&=\frac{2\pi S}{\ell}\cot\frac{\pi y_r}\ell+O(d^{-2}).
+\end{aligned}
+\end{equation}
+For the last step, $\pi(x_0+2)/\ell=\pi-\pi(T+2)/\ell$ and $T=\ln r+O(1/d)$. In the same way
+\begin{equation}\label{eq:p}
+e^{\lambda_r}=e^{x_0}\sin^2\frac{\pi(x_0+2)}\ell=\frac nr\sin^2\frac{\pi y_r}\ell\,\bigl(1+O(1/d)\bigr).
+\end{equation}
+
+\subsection*{The ends}
+
+\begin{lem}\label{lem:ends}
+Fix $B$. The sum of the $\ell^B$ largest of the $f(i)^2$, $i\le n$, and the sum of all but the $n\ell^{-B}$ largest, are $O\bigl(n(\ln\ell)^3/\ell^2\bigr)$.
+\end{lem}
+
+\begin{proof}
+Let $2^{k-1}\le i<2^k$. Then $u_i=j2^{-k}$ with $j\ge1$, and different $i$ have different $j$. The distance from the angle in~\eqref{eq:f} to $\pi$ is $\pi(\ln i+2-X_i)/(\ln i+4)$ with $\ln i-X_i\le\ln j$. Hence $f(i)^2\le c\,2^k(1+\ln j)^2/(jk^2)$ with an absolute constant $c$. So the $R$ largest values have sum at most
+\[
+\sum_{2^{k-1}\le n}\frac{c'\,2^k(1+\ln R)^3}{k^2}=O\Bigl(\frac{n(1+\ln R)^3}{\ln^2n}\Bigr).
+\]
+
+The second sum grows with $B$, so we may take $B\ge20$. Let $\lambda$ be the level with $x_0(\lambda)=(B+1)\ln\ell$. By Lemma~\ref{lem:count} fewer than $n\ell^{-B}$ of the $f(i)^2$ are at least $e^\lambda$ when $n$ is large, so it is enough to sum the values below $e^\lambda$. By the proof of that lemma, an $i$ with $s_i\le D/4$ and $f(i)^2<e^\lambda$ has $X_i<x_{s_i}=(B+1)\ln\ell+O(1)\le B'\ln\ell$. The other $i\le ne^{-D/4}$ contribute at most $ne^{-D/4}e^\lambda=O(n^{4/5})$. For the first kind use $f(i)^2\le\pi^2(X_i+2)^2/(u_i(\ln i+4)^2)$. In the block $2^{k-1}\le i<2^k$ this gives at most
+\[
+\frac{c\,(\ln\ell)^2}{k^2}\sum_{2^k\ell^{-B'}\le j\le2^k}\frac{2^k}j=O\Bigl(\frac{2^k(\ln\ell)^3}{k^2}\Bigr).
+\]
+Sum over $k$.
+\end{proof}
+
+By~\eqref{eq:p} and Lemma~\ref{lem:ends}, $C_n=\frac{n\ell}2\bigl(1+O(1/\ell)\bigr)$. So both ends carry $O((\ln\ell)^3/\ell^3)$ of $\sum_rp_r$. The same is true for $\sum_rq_r$, including the ranks $r>n$. Indeed, the $R$ largest products contain at most $R$ with a given $j$. In the other direction, at most $R$ pairs satisfy $r'\le\mu_jR$, so the products beyond rank $R$ have sum at most $\sum_j\mu_j\sum_{r'>\mu_jR}p_{r'}$.
+
+\subsection*{End of the proof}
+Since $\sum_rp_r=\sum_rq_r=1$, we have $1-F=\frac12\sum_r(\sqrt{p_r}-\sqrt{q_r})^2$, with $p_r=0$ for $r>n$. The ends contribute $O((\ln\ell)^3/\ell^3)$. In the bulk put $x_r=\lambda_r-\hat\lambda_r$\phantomsection\label{def:xr}, so that $\sqrt{q_r}=\sqrt{p_r}\,e^{-x_r/2}$. By~\eqref{eq:x} and~\eqref{eq:p}
+\begin{align*}
+\sum_{\rm bulk}p_r\frac{x_r^2}4\bigl(1+O(1/d)\bigr)
+&=\frac{\pi^2S^2}{\ell^2}\cdot\frac2\ell\sum_{\rm bulk}\frac1r\cos^2\frac{\pi y_r}\ell+O\Bigl(\frac1{\ell^3}\sum_{r}\frac1{rd}\Bigr)\\
+&=\frac{\pi^2S^2}{\ell^2}+O\Bigl(\frac{\ln\ell}{\ell^3}\Bigr).
+\end{align*}
+The error is of this size because $p_r=O(d^2/(r\ell^3))$ and $x_r=O(1/d)$, and leaving out the ends changes $\frac2\ell\sum\frac1r\cos^2$ by $O(\ln\ell/\ell)$. Half of this is the claim, with $\ell=\ln n+4$. \qed
+
+\begin{rem}
+The digits enter only through the equidistribution of the $u_i$ in short blocks. Any sequence whose discrepancy on blocks is a power of $\ln n$ and whose smallest values are of order $1/i$ should do, with the same constant.
+\end{rem}
+
+\section{Decreasing sequences}\label{sec:regular}
+
+Here we show that no decreasing sequence comes close to the constant of Theorem~\ref{thm:const}: two errors compete, and they cannot both be small.
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Let $C(n)=\sum_{i\le n}f(i)^2$ and $C(0)=0$\phantomsection\label{def:Cn}. The shared state has $p_r=f(r)^2/C(n)$ for $r\le n$, and $q$ is as in Section~\ref{sec:locc}. Then $F_c(\xi_n,\mu)=\sum_r\sqrt{\chi_rq_r}$ for a decreasing probability vector $\chi$ with $\chi_1\ge p_1$ and $\chi_r=0$ for $r>n$. As $\chi$ and $q$ have sum one,
+\begin{equation}\label{eq:two}
+\begin{aligned}
+1-F_c&=\frac12\sum_r\bigl(\sqrt{\chi_r}-\sqrt{q_r}\bigr)^2\ge\frac12\sum_{r>n}q_r,\\
+1-F_c&\ge\frac12\bigl(\sqrt{p_1}-\sqrt{\mu_1p_1}\bigr)^2=\frac{f(1)^2(1-\sqrt{\mu_1})^2}{2\,C(n)} .
+\end{aligned}
+\end{equation}
+The first bound is the mass that does not fit into $n$ ranks, the second is the mismatch at the top rank.
+
+Suppose the claim is false. Then there are $0<\delta<1$ and $n_0$\phantomsection\label{def:del} with $1-F_c\le(1-\delta)S/(2\ln n)$ for $n\ge n_0$.
+
+\emph{The cut.} Since $f$ decreases, the $n$ largest products can be taken to be those with $i\le n_j$, for some integers $0\le n_j\le n$\phantomsection\label{def:nj} with $\sum_jn_j=n$. The first bound in~\eqref{eq:two} says
+\begin{equation}\label{eq:cut}
+\sum_j\mu_jC(n_j)\ \ge\ C(n)\Bigl(1-\frac{(1-\delta)S}{\ln n}\Bigr)\qquad(n\ge n_0).
+\end{equation}
+
+\emph{Comparison.} Put $\psi(n)=(\ln(n+e))^{1-\delta/2}$\phantomsection\label{def:psi} for $n\ge0$. The numbers $(n_j+e)/(n+me)$ have sum one, so Gibbs' inequality gives
+\[
+\sum_j\mu_j\ln(n_j+e)\le\ln(n+me)-S .
+\]
+The function $y\mapsto y^{1-\delta/2}$ is concave and increasing, so
+\begin{equation}\label{eq:u}
+\begin{aligned}
+\sum_j\mu_j\psi(n_j)&\le\bigl(\ln(n+me)-S\bigr)^{1-\delta/2}\\
+&=\psi(n)\Bigl(1-\frac{(1-\delta/2)S}{\ln n}+O\bigl(\ln^{-2}n\bigr)\Bigr).
+\end{aligned}
+\end{equation}
+Let $R(n)=C(n)/\psi(n)$ and $R^*(n)=\max_{0\le i\le n}R(i)$\phantomsection\label{def:R}. As $n_j\le n$, the left side of~\eqref{eq:cut} is at most $R^*(n)\sum_j\mu_j\psi(n_j)$. Dividing by $\psi(n)$ and using~\eqref{eq:u},
+\[
+R(n)\le R^*(n)\,\frac{1-(1-\delta/2)S/\ln n+O(\ln^{-2}n)}{1-(1-\delta)S/\ln n}<R^*(n)
+\]
+for all $n\ge n_1$. So the maximum is never attained at a new $n\ge n_1$, and $R^*$ is bounded. That is, $C(n)\le c\,(\ln n)^{1-\delta/2}$ for some constant $c$ and all $n\ge2$.
+
+\emph{The top rank.} Now the second bound in~\eqref{eq:two} gives $1-F_c\ge c'(\ln n)^{-1+\delta/2}$ with $c'>0$, because $\mu_1<1$. For large $n$ this exceeds $S/(2\ln n)$, a contradiction.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/regular.tex}
+\caption{$(1-F(\xi_n,\mu))\ln n$ for $\mu=(0.8,0.2)$ and three regular families: $f(i)^2=1/i$ (circles), $\ln(\ln i+3)/i$ (squares), $i^{-1}(\ln(i+e))^{-0.3}$ (triangles). The dashed line is $S/2$. In the third family $C(n)$ grows like $(\ln n)^{0.7}$. Multiplied by $\ln n$, the first bound in~\eqref{eq:two} stays below $S/2$, and the second one grows like $(\ln n)^{0.3}$. It is still small at these $n$.}
+\label{fig:regular}
+\end{figure}
+
+\section{Numbers, and what an experiment can use}\label{sec:num}
+
+Theorem~\ref{thm:locc} was tested by a direct search. For a given $p$ the maximum over $\chi$ is explicit: pool adjacent ranks until $q_r/p_r$ increases, and add $\sqrt{PQ}$ over the pools, where $P$ and $Q$ are the sums of $p$ and $q$ in a pool\phantomsection\label{def:PQ}. Hill climbing over $p$ then gives a lower bound for $F_c^*$, and alternating between the order of the products and the top eigenvector gives one for $F^*$. The two agree in the cases below, and for $14$ random targets of rank $2$ to $4$ with $n\le6$ they differ by less than $10^{-15}$. For $\mu=(0.8,0.2)$, $(0.7,0.3)$, $(0.6,0.4)$ and $n=4,8,12,16$ we also went through all tableaux of Proposition~\ref{prop:orders}, at most $12870$ of them. In floating point arithmetic none gives more than the value found plus $10^{-7}$. Figure~\ref{fig:lu} shows the differences for the random targets, and Figure~\ref{fig:orders} the values for the targets of rank two.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/lu.tex}
+\caption{The value of $F_c^*$ found by hill climbing minus the value of $F^*$ found by the search, in units of $10^{-16}$, for the $14$ random targets. Circles, squares and triangles are the first five, the next five and the last four, with $n=2,3,\dots$ in each group.}
+\label{fig:lu}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/orders.tex}
+\caption{The best overlap $F^*$ against $n$ for $\mu=(0.8,0.2)$ (circles), $(0.7,0.3)$ (squares) and $(0.6,0.4)$ (triangles), from all tableaux of Proposition~\ref{prop:orders}: $6$, $70$, $924$ and $12870$ of them for $n=4,8,12,16$.}
+\label{fig:orders}
+\end{figure}
+
+
+\begin{center}
+\begin{tabular}{lrcc}
+\toprule
+target & $n$ & with communication & local unitaries\\
+\midrule
+$(\frac12,\frac12)$ & 3 & 0.8772347 & 0.8772347\\
+ & 8 & 0.9321099 & 0.9321099\\
+$(\frac13,\frac13,\frac13)$ & 9 & 0.8660254 & 0.8660254\\
+$(0.8,0.2)$ & 4 & 0.965653 & 0.965653\\
+ & 8 & 0.976256 & 0.976256\\
+ & 12 & 0.979704 & 0.979704\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The equations of Lemma~\ref{lem:kkt} have other solutions than the maximiser. We looked for them from random starting points and found several for each pair $(\mu,n)$ of Figure~\ref{fig:maxima}, some within $2\cdot10^{-5}$ of the best value. At all of them the equations hold to within $4\cdot10^{-14}$ (Figure~\ref{fig:maxres}). So a search that solves these equations can stop short of the maximum, and in one of the six cases it did.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/maxima.tex}
+\caption{Solutions of the equations of Lemma~\ref{lem:kkt} that are not best. From left to right $\mu=(0.7,0.3)$ with $n=8,12,20,40$, then $(0.6,0.4)$ with $n=24$ and $(0.8,0.2)$ with $n=12$. Circles: how far the value is below the largest value known, for the six largest solutions found. In the last column the random starts missed the maximum, which is known from all orders.}
+\label{fig:maxima}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/maxres.tex}
+\caption{The largest error in the equations $t_i+D_i=2F$, over $i$ and over all solutions found, where $F$ is the value of the solution. The six cases are those of Figure~\ref{fig:maxima}, in the same order.}
+\label{fig:maxres}
+\end{figure}
+
+Proposition~\ref{prop:convert} can be followed numerically. For four targets we took the best state found and moved its spectrum at a place $i$ where $t_i=t_{i+1}$ and $p_i>p_{i+1}$, in such a way that the new state is still best with communication. Then we applied the map $A$ of the proof (Figures~\ref{fig:convgap}, \ref{fig:convsteps} and~\ref{fig:convfc}). At most three applications give back the best state.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/convgap.tex}
+\caption{The loss $F^*-F(\xi,\mu)$ for states $\xi$ that are best with communication, made by moving the best spectrum at the place $i$. Circles: $\mu=(0.4,0.35,0.25)$, $n=3$. Triangles: $(0.6,0.4)$, $n=24$. Squares: $(0.7,0.3)$, $n=40$. Dots: $(0.5,0.3,0.2)$, $n=40$. Six places with a loss below $10^{-13}$ are not shown.}
+\label{fig:convgap}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/convsteps.tex}
+\caption{For the same states and with the same marks, the number of applications of the map $A$ that brings the spectrum back to that of the best state, to within $10^{-9}$.}
+\label{fig:convsteps}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/convfc.tex}
+\caption{For the same states and with the same marks, $|F^*-F_c(\xi,\mu)|$. The two numbers agree to within $5\cdot10^{-11}$. Places where they agree exactly are not shown.}
+\label{fig:convfc}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/errors.tex}
+\caption{The error $1-F$ for one Bell pair. Circles: the best state of rank $n$. Squares: the sequence~\eqref{eq:f}, one list for all $n$. Triangles: $f(i)=i^{-1/2}$. The dashed line is $\pi^2S^2/(2\ln^2n)$. The circles equal $\pi^2S^2/(2(\ln n+c)^2)$ with $c$ between $3.3$ and $4.6$, so they come close to the dashed line only for very large $n$.}
+\label{fig:errors}
+\end{figure}
+
+For the sequence~\eqref{eq:f}, exact evaluation of $\sum_r\sqrt{p_rq_r}$ gives the following errors (see also Figures~\ref{fig:errors} and~\ref{fig:tabseq}). The correction to the leading term is slow, of relative order $(\ln\ln n)^3/\ln n$ in the bound (Figure~\ref{fig:ratio}). The best state too approaches its limiting shape only for very large $n$ (Figure~\ref{fig:shape}).
+
+\begin{center}
+\begin{tabular}{lrccc}
+\toprule
+target & $n$ & $1-F(\xi_n,\mu)$ & $\pi^2S^2/(2\ln^2n)$ & $S/(2\ln n)$\\
+\midrule
+$(\frac12,\frac12)$ & $2^{9}$ & 0.0482 & 0.0609 & 0.0556\\
+ & $2^{15}$ & 0.0207 & 0.0219 & 0.0333\\
+ & $2^{21}$ & 0.0112 & 0.0112 & 0.0238\\
+$(0.8,0.2)$ & $2^{9}$ & 0.0333 & 0.0318 & 0.0401\\
+ & $2^{15}$ & 0.0139 & 0.0114 & 0.0241\\
+ & $2^{21}$ & 0.0073 & 0.0058 & 0.0172\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/tabseq.tex}
+\caption{The errors of the sequence~\eqref{eq:f} in the table above, divided by $\pi^2S^2/(2\ln^2n)$ (circles for $(\frac12,\frac12)$, squares for $(0.8,0.2)$) and by $S/(2\ln n)$ (triangles for $(\frac12,\frac12)$, dots for $(0.8,0.2)$). The dashed line is $1$.}
+\label{fig:tabseq}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/ratio.tex}
+\caption{The error of the sequence~\eqref{eq:f}, multiplied by $\ln^2n/S^2$, for $\mu=(\frac12,\frac12)$ (circles), $(0.8,0.2)$ (squares) and $(0.5,0.3,0.2)$ (triangles). By Theorem~\ref{thm:seq} all three tend to $\pi^2/2$, the dashed line. At these $n$ the correction is still large.}
+\label{fig:ratio}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\input{figs/shape.tex}
+\caption{The best state for one Bell pair and $n=2^K$. The weight of the ranks $2^{k-1}<r\le2^k$ (for $k=0$, of the rank $1$), multiplied by $K$, for $K=8$ (triangles), $32$ (squares) and $128$ (circles, every fourth). The dashed line is $2\sin^2(\pi k/K)$.}
+\label{fig:shape}
+\end{figure}
+
+An experiment on embezzlement compares the measured fidelity $F^2$ with the best value for the shared state it uses. For one Bell pair these are $\frac12$ for $n=1$, $0.729$ for $n=2$ and $0.820$ for $n=4$, that is, for zero, one and two shared qubits on each side~\cite{Sh26}. A priori the comparison would need the two laboratories to be kept from talking to each other, since messages could raise the fidelity. By Theorem~\ref{thm:locc} it does not. If the experiment starts from a state $\xi$ of Schmidt rank at most $n$ and ends with fidelity above $F^*(n,\mu)^2$ with $\xi\otimes\varphi_\mu$, then further entanglement or quantum communication was used, whatever classical messages were sent. In particular, outcomes of measurements on one side may be used for corrections on the other side without changing the threshold.
+
+Figure~\ref{fig:threshold} gives the numbers for up to eight shared qubits on each side. They also say how much noise can be allowed. Suppose that the laboratories share $(1-\varepsilon)\ket\xi\bra\xi+\varepsilon\rho$\phantomsection\label{def:noise}, where $\xi$ is the best state with $n=2^k$ and $\rho$ is any state. The local unitaries that are best for $\xi$ give fidelity at least $(1-\varepsilon)F^*(2^k,\mu)^2$ with $\xi\otimes\varphi_\mu$. This is more than embezzlement from any pure state of $k-1$ shared qubits on each side can reach, with or without messages, if $1-\varepsilon>F^*(2^{k-1},\mu)^2/F^*(2^k,\mu)^2$. For one Bell pair the right side is $0.686$ for $k=1$, $0.888$ for $k=2$ and $0.944$ for $k=3$. So the step from one to two shared qubits can be seen when the weight of $\xi$ is about nine tenths.
+
+\begin{figure}[tbp]
+\centering
+\input{figs/threshold.tex}
+\caption{Fidelities $F^2$ for one Bell pair and $n=2^k$, against $k$. Circles: the best state. Triangles: $f(i)=i^{-1/2}$. Squares: the ratio of the best fidelity for $k-1$ to that for $k$, the weight above which a noisy best state still does better than every pure state of $k-1$ shared qubits.}
+\label{fig:threshold}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Can a mixed shared state $\rho$, on two systems of dimension $n$, do better than $F^*(n,\mu)$, if the overlap is replaced by the square root of the fidelity between the output and $\rho\otimes\varphi_\mu$? One can purify $\rho$, but the unitary that attains the fidelity acts on the whole purifying system, which includes the environments of both laboratories. So the reduction to pure states fails.
+\item What is the next term of $1-F^*(n,\mu)$ when the $\mu_j$ are unequal? The proof of the lower bound sends $n\to\infty$ first and the number of copies $k$ afterwards, so it gives no rate.
+\item Can $F^*(n,\mu)$ be computed in a time polynomial in $n$? Proposition~\ref{prop:orders} takes a maximum over a number of tableaux that grows exponentially. The equations of Lemma~\ref{lem:kkt} do not single out the best one: for $\mu=(0.8,0.2)$ and $n=12$ they also have solutions with $F=0.979691$ and $F=0.979661$, a little below $F^*=0.979704$.
+\item Does Theorem~\ref{thm:locc} hold for channels that preserve positivity of the partial transpose? The proof starts from majorization, which does not describe the pure state transformations possible with such channels.
+\item What is the best error for three or more parties, and does communication help there? There is no Schmidt decomposition to replace the ranks used here.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs behind the figures and numbers, and their output, are at
+\begin{center}\small
+\url{https://github.com/yspennstate/classical-communication-does-not-help-embezzlement}.
+\end{center}
+A public description of Math Brain, the shared memory of claims and proofs used in this work~\cite{MathBrainRepo}, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The questions answered by Theorems~\ref{thm:locc}, \ref{thm:const} and~\ref{thm:regular} were posed in~\cite{Sh26}, which was written with Claude Sonnet 5.6 (Anthropic). The formula for the best fidelity under local operations and classical communication is due to Vidal, Jonathan and Nielsen~\cite{VJN00}. The question what communication is worth is due to van Dam and Hayden~\cite{vDH03}, and regular families to Leung and Wang~\cite{LW14}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs and the cited work before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302. arXiv:quant-ph/0201041.
+\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11. arXiv:0804.4118.
+\bibitem{GC23} I.~George and E.~Chitambar, Revisiting pure state transformations with zero communication, preprint, 2023. arXiv:2301.04735.
+\bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368. arXiv:2303.17749.
+\bibitem{NMCEW15} N.~H.~Y.~Ng, L.~Man\v{c}inska, C.~C\^{\i}rstoiu, J.~Eisert and S.~Wehner, Limits to catalysis in quantum thermodynamics, \emph{New J. Phys.} \textbf{17} (2015), 085004. arXiv:1405.3039.
+\bibitem{Ni99} M.~A.~Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439.
+\bibitem{VJN00} G.~Vidal, D.~Jonathan and M.~A.~Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, \emph{Phys. Rev. A} \textbf{62} (2000), 012304.
+\bibitem{Sh26} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
+\bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, preprint, 2026. arXiv:2609.26362.
+\bibitem{Sie26} P.~Sierant, Exact quantification of nonlocal magic, preprint, 2026. arXiv:2608.28563.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.105\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endhead
+$\xi$ & shared state & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:xi]{p.~\pageref*{def:xi}}\\
+$\varphi_\mu$ & target state & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:phi]{p.~\pageref*{def:phi}}\\
+$\mu$, $\mu_j$ & squared Schmidt coefficients of the target & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:mu]{p.~\pageref*{def:mu}}\\
+$F$, $F_c$ & best overlap for a given $\xi$, with local unitaries and with LOCC & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:F]{(\ref*{eq:F})}\\
+$n$ & bound on the Schmidt rank of $\xi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:n]{p.~\pageref*{def:n}}\\
+$F^*$, $F_c^*$ & maxima of $F$ and $F_c$ over $\xi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:Fstar]{p.~\pageref*{def:Fstar}}\\
+$S$ & entropy of the target & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:S]{p.~\pageref*{def:S}}\\
+$\alpha$ & angle of the shared state in the example with $n=2$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\
+$u_i$ & van der Corput sequence & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:ui]{p.~\pageref*{def:ui}}\\
+$X_i$, $f(i)$ & logarithm of $1/u_i$; coefficients of the shared state $\xi_n$; in Section~\ref*{sec:regular} any decreasing function & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:f]{(\ref*{eq:f})}\\
+$\xi_n$, $C_n$ & shared state of rank $n$ made from $f$; its normalisation & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:seq]{Thm.~\ref*{thm:seq}}\\
+$p$, $p_i$ & squared Schmidt coefficients of $\xi$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:p]{p.~\pageref*{def:p}}\\
+$q$, $q_r$ & products $p_i\mu_j$ in decreasing order & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$\chi$, $\chi_r$ & probability vector that majorizes $p$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$t_r$ & ratio of $\sqrt{q_r}$ and $\sqrt{\chi_r}$; in Section~\ref*{sec:lower} any increasing weight & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:tr]{p.~\pageref*{def:tr}}\\
+$r(i,j)$ & rank of the product $p_i\mu_j$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:key]{(\ref*{eq:key})}\\
+$m$ & rank of the target & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:m]{p.~\pageref*{def:m}}\\
+$\bar x_k$ & sum of the first $k$ entries of a vector $x$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:bar]{p.~\pageref*{def:bar}}\\
+$K$ & polytope of the pairs $(p,\chi)$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:K]{p.~\pageref*{def:K}}\\
+$G$ & overlap as a function of $(p,\chi)$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$i(r)$, $j(r)$ & the pair with rank $r$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:irjr]{p.~\pageref*{def:irjr}}\\
+$D_i$ & sum of $\mu_j/t_{r(i,j)}$ over the ranks up to $n$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:Di]{p.~\pageref*{def:Di}}\\
+$G_0$ & the function $G$ with the order of the products fixed & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:G0]{p.~\pageref*{def:G0}}\\
+$\gamma_k$, $\eta_i$ & multipliers of the inequalities that define $K$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:gam]{p.~\pageref*{def:gam}}\\
+$\nu$, $\nu'$ & multipliers of the two normalisations & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:nu]{p.~\pageref*{def:nu}}\\
+$\Gamma_r$ & sum of the $\gamma_k$ with $k\ge r$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:Gam]{p.~\pageref*{def:Gam}}\\
+$v$, $v_r$ & coefficients of the best state before normalisation & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:v]{p.~\pageref*{def:v}}\\
+$O$ & overlap before normalisation; elsewhere the order symbol & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:O]{p.~\pageref*{def:O}}\\
+$\xi'$ & state without gain from communication, obtained from $\xi$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[prop:convert]{Prop.~\ref*{prop:convert}}\\
+$A$ & linear map on spectra & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:A]{p.~\pageref*{def:A}}\\
+$\mathcal V$ & set of vectors that $A$ preserves & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:V]{p.~\pageref*{def:V}}\\
+$c_i$ & weights in the partial sums of $Ad$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:ci]{p.~\pageref*{def:ci}}\\
+$\sigma$ & standard Young tableau & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:sigma]{p.~\pageref*{def:sigma}}\\
+$Q_\sigma$ & matrix of the quadratic form of $\sigma$ & \hyperref[sec:locc]{\S\ref*{sec:locc}} & \hyperref[def:Qs]{p.~\pageref*{def:Qs}}\\
+$\tau$, $M_\tau$, $w_\tau$ & block of equal entries of $\mu$, its size and its weight & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[lem:dual]{Lem.~\ref*{lem:dual}}\\
+$B_i$ & upper bound for $2F^*$ at the index $i$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[lem:dual]{Lem.~\ref*{lem:dual}}\\
+$\theta_n(\mu)$ & angle whose cosine is $F^*(n,\mu)$ & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[lem:copies]{Lem.~\ref*{lem:copies}}\\
+$\mu^{\otimes k}$ & squared Schmidt coefficients of $k$ copies of the target & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:muk]{p.~\pageref*{def:muk}}\\
+$h_k$ & entropy inside the blocks for $k$ copies & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[eq:hk]{(\ref*{eq:hk})}\\
+$h$, $L$, $a$ & entropy inside the blocks, logarithm of $n$, frequency of the test function & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[lem:weight]{Lem.~\ref*{lem:weight}}\\
+$c_0$, $M$, $z$, $d$ & shift of the variable, largest block, shifted variable, its distance to the ends & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:c0]{p.~\pageref*{def:c0}}\\
+$g$, $g_0$, $\rho$, $\zeta$, $b$ & test function, its main part, its correction, the function and the constant in the correction & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:g]{p.~\pageref*{def:g}}\\
+$W$ & weight as a function of the rank & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:W]{p.~\pageref*{def:W}}\\
+$b_0$ & constant in the functional inequality & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:b0]{p.~\pageref*{def:b0}}\\
+$\omega$ & sum of $w_\tau/M_\tau$ over the blocks & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:om]{p.~\pageref*{def:om}}\\
+$\varepsilon_N$ & entropy of a letter after the first $N$ letters are merged & \hyperref[sec:lower]{\S\ref*{sec:lower}} & \hyperref[def:epsN]{p.~\pageref*{def:epsN}}\\
+$\ell$ & length $\ln n+4$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:ell]{p.~\pageref*{def:ell}}\\
+$\Phi(y,L)$ & logarithm of the squared sine & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:Phi]{p.~\pageref*{def:Phi}}\\
+$s_i$ & logarithm of $n/i$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:si]{p.~\pageref*{def:si}}\\
+$y_*$ & distance of $y$ to the ends of $(0,L)$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:ystar]{p.~\pageref*{def:ystar}}\\
+$\lambda$, $x_0$ & level of $\ln f(i)^2$ and the threshold for $X_i$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:x0]{p.~\pageref*{def:x0}}\\
+$D$, $d$ & distance of the threshold to $\ln n$, and to both ends & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:D]{p.~\pageref*{def:D}}\\
+$\kappa$ & first correction to the threshold & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:kap]{p.~\pageref*{def:kap}}\\
+$\mathcal N(\lambda)$ & number of the $f(i)^2$ above the level $\lambda$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[lem:count]{Lem.~\ref*{lem:count}}\\
+$x_s$ & threshold for the indices with $s_i=s$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:xs]{p.~\pageref*{def:xs}}\\
+$\lambda_r$ & logarithm of the $r$-th largest $f(i)^2$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:lamr]{p.~\pageref*{def:lamr}}\\
+$\hat\lambda_r$ & logarithm of $C_nq_r$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:hlam]{p.~\pageref*{def:hlam}}\\
+$y_r$ & shifted logarithm of the rank & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:yr]{p.~\pageref*{def:yr}}\\
+$T(\lambda)$ & difference of $\ln n$ and $x_0(\lambda)$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:T]{p.~\pageref*{def:T}}\\
+$c_j$ & logarithm of $1/\mu_j$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:cj]{p.~\pageref*{def:cj}}\\
+$B$ & exponent that separates the ends from the bulk & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[lem:ends]{Lem.~\ref*{lem:ends}}\\
+$x_r$ & difference of $\lambda_r$ and $\hat\lambda_r$ & \hyperref[sec:seq]{\S\ref*{sec:seq}} & \hyperref[def:xr]{p.~\pageref*{def:xr}}\\
+$C(n)$ & sum of the first $n$ numbers $f(i)^2$ & \hyperref[sec:regular]{\S\ref*{sec:regular}} & \hyperref[def:Cn]{p.~\pageref*{def:Cn}}\\
+$\delta$, $n_0$ & constants in the assumption to be refuted & \hyperref[sec:regular]{\S\ref*{sec:regular}} & \hyperref[def:del]{p.~\pageref*{def:del}}\\
+$n_j$ & number of the $n$ largest products with second index $j$ & \hyperref[sec:regular]{\S\ref*{sec:regular}} & \hyperref[def:nj]{p.~\pageref*{def:nj}}\\
+$\psi$ & comparison function & \hyperref[sec:regular]{\S\ref*{sec:regular}} & \hyperref[def:psi]{p.~\pageref*{def:psi}}\\
+$R$, $R^*$ & ratio of $C$ and $\psi$, and its running maximum & \hyperref[sec:regular]{\S\ref*{sec:regular}} & \hyperref[def:R]{p.~\pageref*{def:R}}\\
+$P$, $Q$ & sums of $p$ and $q$ in a pool of ranks & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:PQ]{p.~\pageref*{def:PQ}}\\
+$\varepsilon$, $\rho$ & weight of the noise and the state that is mixed in & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:noise]{p.~\pageref*{def:noise}}\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\end{document}
