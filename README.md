@@ -1,5 +1,7 @@
 # Classical communication does not help embezzlement
 
+PDF: [main.pdf](main.pdf)
+
 Yitzchak Shmalo
 
 Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every n, the best fidelity with a shared state of Schmidt rank at most n is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy S the best error 1 - F is pi^2 S^2/(2 ln^2 n) to leading order, and every decreasing sequence has error at least (1 - o(1)) S/(2 ln n) for infinitely many n; both facts are due to Y. Wang. One sequence, which is not decreasing, cut at n attains Wang's constant for all targets at once.
