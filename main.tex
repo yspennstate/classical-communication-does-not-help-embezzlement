@@ -20,7 +20,7 @@
 \title[Communication does not help embezzlement]{Classical communication does not help embezzlement}
 \author[]{Yitzchak Shmalo}
 \thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
-\date{December 29, 2026}
+\date{December 30, 2026}
 \subjclass[2020]{Primary 81P40; Secondary 81P45, 94A17}
 \keywords{Embezzlement of entanglement, LOCC, majorization, universal embezzling family}
 
@@ -28,7 +28,7 @@
 \pagestyle{plain}
 
 \begin{abstract}
-Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every $n$, the best fidelity with a shared state of Schmidt rank at most $n$ is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy $S$ the best overlap $F$ satisfies $1-F=(1+o(1))\,\pi^2S^2/(2\ln^2n)$. One sequence of Schmidt coefficients, cut at $n$, attains this constant for all targets at once. Such a sequence cannot be decreasing: for every decreasing sequence the error is at least $(1-o(1))\,S/(2\ln n)$ for infinitely many $n$.
+Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every $n$, the best fidelity with a shared state of Schmidt rank at most $n$ is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy $S$ the best error $1-F$, where $F$ is the best overlap, is $\pi^2S^2/(2\ln^2n)$ to leading order, and every decreasing sequence of Schmidt coefficients has error at least $S/(2\ln n)$ to leading order for infinitely many $n$; both facts are due to Y.~Wang. We show that one sequence, which is not decreasing, cut at $n$ attains Wang's constant for all targets at once.
 \end{abstract}
 
 \maketitle
@@ -48,13 +48,17 @@ Here $U,V$ are unitaries of Alice and Bob, and $\Lambda$ runs over the channels 
 \subsection*{What was known}
 Van Dam and Hayden asked whether a shared state adapted to the target, together with classical communication, could improve on their family, which needs no communication. LOCC does not increase entanglement, and Fannes' inequality then shows that the trace distance is at least a constant times $S/\ln n$, where $S=-\sum_j\mu_j\ln\mu_j$\phantomsection\label{def:S}. So $1-F_c^*$ is at least of order $1/\ln^2n$. They concluded that the gain is at most a constant factor; George and Chitambar~\cite{GC23} study which transformations of pure states need no communication in this sense. The same argument bounds the winning probability in the game of Leung, Toner and Watrous~\cite{LTW13}. An error of this order is reached for one fixed target by a construction of Harrow and Shor, recorded by Leung and Wang~\cite{LW14}. For one Bell pair that construction already gives $\pi^2/(2\log_2^2n)$, the constant of Theorem~\ref{thm:const} for this target~\cite{Sh26}. With local unitaries,~\cite{Sh26} finds the constant for maximally entangled targets, proves the upper bound of Theorem~\ref{thm:const} for every target of finite rank with states that have a sine window in $\ln i$, one for each $n$, and gives $(1+o(1))S^2/(2\ln^2n)$ from below; it also has one unsorted sequence with error of order $1/\ln^2n$ for every $n$.
 
-Zanoni, Theurer and Gour~\cite{ZTG24} treat embezzlement with LOCC. They characterise the families of shared states that work for every target, and show that among sequences $f(i)^2$ with regular asymptotic behaviour only those close to $1/i$ do. Ng, Man\v{c}inska, C\^{\i}rstoiu, Eisert and Wehner~\cite{NMCEW15} study an analogous question in thermodynamics, with the same order relation between spectra. For a flat target of rank $m$ and $n=m^a$ they find that the smallest trace distance between the spectra of the catalyst before and after is $(m-1)/(1+(m-1)a)$. Zhang, Liu and Chen~\cite{ZLC26} ask how much a given many-body state can lend. Sierant~\cite{Sie26} deduces from the criterion of~\cite{ZTG24} that critical chains, and the copies of any state with unequal Schmidt coefficients, embezzle every target with LOCC, and that random states do not. In these results the error is measured on spectra, or only its convergence to zero matters, or the shared state is prescribed. What communication is worth for the fidelity at a given $n$, and the matching lower bound for a general target, remained open.
+Zanoni, Theurer and Gour~\cite{ZTG24} treat embezzlement with LOCC. They characterise the families of shared states that work for every target, and show that among sequences $f(i)^2$ with regular asymptotic behaviour only those close to $1/i$ do. Ng, Man\v{c}inska, C\^{\i}rstoiu, Eisert and Wehner~\cite{NMCEW15} study an analogous question in thermodynamics, with the same order relation between spectra. For a flat target of rank $m$ and $n=m^a$ they find that the smallest trace distance between the spectra of the catalyst before and after is $(m-1)/(1+(m-1)a)$. Zhang, Liu and Chen~\cite{ZLC26} ask how much a given many-body state can lend. Sierant~\cite{Sie26} deduces from the criterion of~\cite{ZTG24} that critical chains, and the copies of any state with unequal Schmidt coefficients, embezzle every target with LOCC, and that random states do not. In these results the error is measured on spectra, or only its convergence to zero matters, or the shared state is prescribed.
+
+Y.~Wang, in Part~VII of a manuscript deposited on 21 December 2026~\cite{Wang26}, had found the leading term. \cite[Theorem~122]{Wang26} gives for each $n$ a state with $1-F=(1+o(1))\,\pi^2S^2/(2\ln^2n)$, shows that no shared state of Schmidt rank $n$ does better to leading order, also with finite-round LOCC, and shows that every regular family has $\limsup(1-F_c)\ln n\ge S/2$ for every fixed entangled target. For a maximally entangled target, \cite[Theorem~120]{Wang26} shows that local unitaries already attain the best fidelity with LOCC at every $n$. What remained was whether communication can raise the best fidelity at a given $n$ for a general target, and whether one sequence can reach the constant for every $n$.
 
 \subsection*{Results}
 
 \begin{thm}\label{thm:locc}
 $F_c^*(n,\mu)=F^*(n,\mu)$ for every $n\ge1$ and every target $\mu$, of finite or infinite rank.
 \end{thm}
+
+For maximally entangled $\mu$ this is contained in~\cite[Theorem~120]{Wang26}.
 
 For a fixed $\xi$ communication does help in general. If the target is one Bell pair and $\xi$ has squared Schmidt coefficients $(0.8,0.1,0.1)$, then $F(\xi,\mu)=0.836$ and $F_c(\xi,\mu)=0.866$. The theorem says that this gain disappears at every $\xi$ that is best for local unitaries (Figure~\ref{fig:segment}). A state that is best with communication can be turned by LOCC into one that is best without it (Proposition~\ref{prop:convert}). Figure~\ref{fig:gain} shows the gain $F_c-F$ for all spectra with $n=3$. For small $n$ the value of $F^*$ can be settled by a finite check (Proposition~\ref{prop:orders}).
 
@@ -71,14 +75,14 @@ Equations of this form hold for every $n$ and $\mu$, and they are the reason for
 
 \subsection*{The size of the error}
 
-\begin{thm}\label{thm:const}
+\begin{thm}[{\cite[Theorem~122]{Wang26}}]\label{thm:const}
 For every target $\mu$ of finite rank with entropy $S$, as $n\to\infty$,
 \[
 1-F^*(n,\mu)=\bigl(1+o(1)\bigr)\,\frac{\pi^2S^2}{2\ln^2n}.
 \]
 \end{thm}
 
-The upper bound on the error is also in~\cite{Sh26}, with a state for each $n$. Here one sequence, the same for every $n$, reaches it. For $i\ge1$ with binary digits $i=\sum_a i_a2^a$ let $u_i=\sum_a i_a2^{-a-1}$\phantomsection\label{def:ui}, the van der Corput sequence, and
+We prove the lower bound from Theorem~\ref{thm:locc}, by another method than Wang's. The upper bound on the error, in~\cite{Wang26} and in~\cite{Sh26}, uses a state for each $n$. Here one sequence, the same for every $n$, reaches it. For $i\ge1$ with binary digits $i=\sum_a i_a2^a$ let $u_i=\sum_a i_a2^{-a-1}$\phantomsection\label{def:ui}, the van der Corput sequence, and
 \begin{equation}\label{eq:f}
 X_i=\ln\frac1{u_i},\qquad f(i)=u_i^{-1/2}\sin\frac{\pi(X_i+2)}{\ln i+4}.
 \end{equation}
@@ -92,14 +96,14 @@ Let $\xi_n=C_n^{-1/2}\sum_{i\le n}f(i)\ket{ii}$, where $C_n=\sum_{i\le n}f(i)^2$
 
 So the shared state can be prepared once and extended when more accuracy is wanted, with no loss to leading order. The numbers $f(i)^2$ are shown in Figure~\ref{fig:sequence}. Leung and Wang~\cite{LW14} call a family \emph{regular} if $\xi_n=C(n)^{-1/2}\sum_{i\le n}f(i)\ket{ii}$ with one \emph{decreasing} positive function $f$. The state of van Dam and Hayden is the case $f(i)=i^{-1/2}$.
 
-\begin{thm}\label{thm:regular}
+\begin{thm}[{\cite[Theorem~122]{Wang26}}]\label{thm:regular}
 For every regular family $\xi_n$ and every target $\mu$ of finite rank with $S>0$,
 \[
 \limsup_{n\to\infty}\bigl(1-F_c(\xi_n,\mu)\bigr)\ln n\ \ge\ \frac S2 .
 \]
 \end{thm}
 
-For maximally entangled targets and local unitaries this is proved in~\cite{Sh26}, with a regular family for which equality holds. There the $n$ largest products $f(i)^2\mu_j$ are known in advance, because the $\mu_j$ are equal. For unequal $\mu_j$ the cut depends on $f$. Figure~\ref{fig:regular} shows three regular families.
+We give a proof through Gibbs' inequality. For maximally entangled targets and local unitaries this is also proved in~\cite{Sh26}, with a regular family for which equality holds. There the $n$ largest products $f(i)^2\mu_j$ are known in advance, because the $\mu_j$ are equal. For unequal $\mu_j$ the cut depends on $f$. Figure~\ref{fig:regular} shows three regular families.
 
 \subsection*{Ideas}
 Let $p$ be the squared Schmidt coefficients of $\xi$\phantomsection\label{def:p}, and $q_1\ge q_2\ge\cdots$ the products\phantomsection\label{def:q} $p_i\mu_j$ in decreasing order. By von Neumann's trace inequality $F(\xi,\mu)=\sum_r\sqrt{p_rq_r}$. By the theorem of Vidal, Jonathan and Nielsen~\cite{VJN00}, which rests on Nielsen's majorization criterion~\cite{Ni99}, $F_c$ is the maximum of $\sum_r\sqrt{\chi_rq_r}$ over the $\chi$ that majorize $p$\phantomsection\label{def:chi}. The best $\xi$ with communication thus solves a concave problem in the pair $(p,\chi)$, once the order of the products is fixed. In its optimality conditions the ratios $t_r=\sqrt{q_r/\chi_r}$\phantomsection\label{def:tr} satisfy
@@ -680,7 +684,7 @@ Y.~Shmalo holds equity in Convex Nexus Capital and has a management role there. 
 \begingroup\large
 \section*{Declaration of generative AI and AI-assisted technologies}\par
 \endgroup
-This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The questions answered by Theorems~\ref{thm:locc}, \ref{thm:const} and~\ref{thm:regular} were posed in~\cite{Sh26}, which was written with Claude Sonnet 5.6 (Anthropic). The formula for the best fidelity under local operations and classical communication is due to Vidal, Jonathan and Nielsen~\cite{VJN00}. The question what communication is worth is due to van Dam and Hayden~\cite{vDH03}, and regular families to Leung and Wang~\cite{LW14}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs and the cited work before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. Theorems~\ref{thm:const} and~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}, as is Theorem~\ref{thm:locc} for maximally entangled targets. The paper~\cite{Sh26} was written with Claude Sonnet 5.6 (Anthropic). The formula for the best fidelity under local operations and classical communication is due to Vidal, Jonathan and Nielsen~\cite{VJN00}. The question what communication is worth is due to van Dam and Hayden~\cite{vDH03}, and regular families to Leung and Wang~\cite{LW14}. The author directed the work. Instances of Claude Sonnet 5.6 that had not written the paper read the proofs and the cited work before release. There has been no independent review by a mathematician. The author takes full responsibility for the content of the paper.
 
 \begin{thebibliography}{99}
 \bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302. arXiv:quant-ph/0201041.
@@ -691,6 +695,7 @@ This paper is part of a broader research project on AI proving mathematical prob
 \bibitem{NMCEW15} N.~H.~Y.~Ng, L.~Man\v{c}inska, C.~C\^{\i}rstoiu, J.~Eisert and S.~Wehner, Limits to catalysis in quantum thermodynamics, \emph{New J. Phys.} \textbf{17} (2015), 085004. arXiv:1405.3039.
 \bibitem{Ni99} M.~A.~Nielsen, Conditions for a class of entanglement transformations, \emph{Phys. Rev. Lett.} \textbf{83} (1999), 436--439.
 \bibitem{VJN00} G.~Vidal, D.~Jonathan and M.~A.~Nielsen, Approximate transformations and robust manipulation of bipartite pure-state entanglement, \emph{Phys. Rev. A} \textbf{62} (2000), 012304.
+\bibitem{Wang26} Y.~Wang, \emph{Shared entanglement in quantum networks: communication, secrecy, conversion, and borrowing}, Zenodo, 21 December 2026. \url{https://doi.org/10.5281/zenodo.25471464}
 \bibitem{Sh26} Y.~Shmalo, The best fidelity of entanglement embezzlement, preprint, 2026. \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}
 \bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, preprint, 2026. arXiv:2609.26362.
 \bibitem{Sie26} P.~Sierant, Exact quantification of nonlocal magic, preprint, 2026. arXiv:2608.28563.

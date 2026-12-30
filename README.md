@@ -2,7 +2,11 @@
 
 Yitzchak Shmalo
 
-Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every n, the best fidelity with a shared state of Schmidt rank at most n is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy S the best overlap F satisfies 1 - F = (1 + o(1)) pi^2 S^2/(2 ln^2 n). One sequence of Schmidt coefficients, cut at n, attains this constant for all targets at once. Such a sequence cannot be decreasing: for every decreasing sequence the error is at least (1 - o(1)) S/(2 ln n) for infinitely many n.
+Two parties who share a suitable entangled state can create a new entangled state from it and return the shared state almost unchanged. We prove that classical communication does not improve the accuracy: for every target state and every n, the best fidelity with a shared state of Schmidt rank at most n is the same for local operations and classical communication as for local unitaries. For a target of finite rank and entropy S the best error 1 - F is pi^2 S^2/(2 ln^2 n) to leading order, and every decreasing sequence has error at least (1 - o(1)) S/(2 ln n) for infinitely many n; both facts are due to Y. Wang. One sequence, which is not decreasing, cut at n attains Wang's constant for all targets at once.
+
+## Prior work
+
+Yian Wang, Shared entanglement in quantum networks, Zenodo, 21 December 2026, https://doi.org/10.5281/zenodo.25471464 (Theorems 120 and 122), has the leading term of the error with and without communication, the bound for decreasing sequences, and the equality of the two best fidelities for maximally entangled targets.
 
 ## Files
 
